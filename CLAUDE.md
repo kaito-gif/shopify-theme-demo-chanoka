@@ -1,5 +1,9 @@
 # chanoka-demo（副業ポートフォリオ用デモストア）
 
+副業ポートフォリオ2件（本プロジェクト＋`portfolio-booking-app`）を横断する方針・世界観の
+一貫性・公開ガードレールは `~/Coding/portfolio-mentor/CLAUDE.md` を参照。本ファイルは
+本プロジェクト固有の実装ルールを扱う。
+
 ## この案件の前提
 
 - **副業案件を獲得するためのポートフォリオ用デモストア**。クライアント案件ではない
@@ -210,7 +214,8 @@ python3 scripts/generate-images.py products hojicha
 3. Step 2（デモストア構築）完了。Lighthouse計測・構造化データ検証も完了。
    **Step 3（案件獲得用ページの作成・公開）も完了。** 公開URLは
    `docs/context.md` の「進捗」にある。本文を直すときは
-   `docs/portfolio-page.md` と Notion の両方を更新すること
+   `~/Coding/portfolio-mentor/docs/portfolio-page.md`（3作品横断の原稿、
+   2026-08-18に本リポジトリから移設）と Notion の両方を更新すること
 4. 未着手で残っているのは `docs/context.md` の「未決の事項」2件のみ。
    どちらも判断待ちなので、こちらから進めずに確認すること
 
