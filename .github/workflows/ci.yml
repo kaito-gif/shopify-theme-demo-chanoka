@@ -15,3 +15,6 @@ jobs:
         uses: shopify/theme-check-action@v2
         with:
           token: ${{ github.token }}
+          # 指定しないと最新の Shopify CLI が入る。5.0 で検査結果の JSON の形が変わり、
+          # この action が未対応のまま落ちるため 4 系に固定する(Shopify/theme-check-action#71)
+          version: 4.9.6
