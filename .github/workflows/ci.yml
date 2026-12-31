@@ -4,17 +4,17 @@ jobs:
   theme-check:
     name: Theme Check
     runs-on: ubuntu-latest
-    # theme-check-action は結果を Check Run として書き込む。新規リポジトリの
-    # GITHUB_TOKEN は既定が読み取りのみで、付けないと最後で権限エラーになる。
     permissions:
       contents: read
-      checks: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Theme Check
-        uses: shopify/theme-check-action@v2
+      # Shopify CLI 5 は Node 22.12 以上が必要
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          token: ${{ github.token }}
-          # 指定しないと最新の Shopify CLI が入る。5.0 で検査結果の JSON の形が変わり、
-          # この action が未対応のまま落ちるため 4 系に固定する(Shopify/theme-check-action#71)
-          version: 4.9.6
+          node-version: 24
+      # shopify/theme-check-action は CLI 5 の JSON 出力に未対応で落ちるため(Shopify/theme-check-action#71)、
+      # CLI を直接呼ぶ。エラーがあれば失敗し、警告だけなら成功する
+      - name: Theme Check
+        run: npx --yes @shopify/cli@5 theme check --fail-level error
+        env:
+          SHOPIFY_CLI_NO_ANALYTICS: 1
